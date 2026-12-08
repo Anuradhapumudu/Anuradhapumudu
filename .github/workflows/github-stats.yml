@@ -28,7 +28,7 @@ jobs:
       - name: Generate dark theme metrics SVG
         uses: lowlighter/metrics@latest
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN }}
           committer_token: ${{ secrets.GITHUB_TOKEN }}
           committer_message: "chore: update ${filename} [skip ci]"
           filename: assets/github-metrics-dark.svg
@@ -67,7 +67,7 @@ jobs:
             small {
               color: #8b949e !important;
             }
-            .field:not(.language) > svg {
+            .field:not(.language) svg {
               fill: #8b949e !important;
             }
             path[fill="#ebedf0"] {
@@ -89,7 +89,7 @@ jobs:
       - name: Generate light theme metrics SVG
         uses: lowlighter/metrics@latest
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN }}
           committer_token: ${{ secrets.GITHUB_TOKEN }}
           committer_message: "chore: update ${filename} [skip ci]"
           filename: assets/github-metrics-light.svg
@@ -128,6 +128,6 @@ jobs:
             small {
               color: #57606a !important;
             }
-            .field:not(.language) > svg {
+            .field:not(.language) svg {
               fill: #57606a !important;
             }
