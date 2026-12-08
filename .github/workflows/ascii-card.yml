@@ -8,13 +8,20 @@ on:
     - cron: "0 6 * * *"
   # Also run on push to main (so changes deploy immediately)
   push:
-    branches: ["main", "master"]
+    branches: ["main"]
+    paths:
+      - ".github/workflows/ascii-card.yml"
   # Allow manual trigger from Actions tab
   workflow_dispatch:
+
+concurrency:
+  group: ascii-card
+  cancel-in-progress: false
 
 jobs:
   update-ascii-card:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
 
@@ -52,6 +59,7 @@ jobs:
             echo "ℹ️ No changes detected, skipping commit"
           else
             git commit -m "chore: update ASCII profile card SVGs [skip ci]"
+            git pull --rebase origin main
             git push
             echo "✅ Updated SVGs pushed"
           fi
